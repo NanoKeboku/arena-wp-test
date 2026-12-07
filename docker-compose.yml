@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_aman
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wp_user
+      MYSQL_PASSWORD: wp_password_aman
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: wp_password_aman
+      WORDPRESS_DB_NAME: wordpress_db
+    volumes:
+      - ./fresh-consultant-theme:/var/www/html/wp-content/themes/fresh-consultant-theme
+    depends_on:
+      - db
+
+volumes:
+  db_data:
