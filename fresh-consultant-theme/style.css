@@ -5,3 +5,397 @@ Author URI: https://example.com
 Version: 1.0.0
 Description: Custom WordPress theme for PT Arena Wisata Mandiri take-home test.
 */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	color: #1d2939;
+	font-family: Arial, sans-serif;
+	line-height: 1.6;
+}
+
+.site-main {
+	min-height: 70vh;
+}
+
+.container {
+	width: min(1120px, calc(100% - 40px));
+	margin-inline: auto;
+}
+
+.hero-banner {
+	padding: 96px 0;
+	background: #f2f6fb;
+	background-size: cover;
+	background-position: center;
+	height: 90vh;
+	display: flex;
+	align-items: center;
+}
+
+.hero-eyebrow {
+	color: #315d8a;
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.hero-title-group {
+	display: flex;
+	align-items: center;
+	width: min(90%, 1200px);
+	position: relative;
+	flex-direction: row;
+	gap: 16px;
+}
+
+.hero-title {
+	max-width: 760px;
+	margin: 12px 0 0;
+	font-size: clamp(1rem, 3vw, 2.75rem);
+	line-height: 1.12;
+	color: #fff;
+}
+
+.border-vertical {
+	width: 10px;
+	height: clamp(2.5rem, 7vw, 6.6vw);
+	background-color: #0a3996;
+	position: relative;
+	border-radius: 5px;
+	flex-shrink: 0;
+}
+
+.page-content-area {
+	padding: 48px 0;
+}
+
+/* =========================================
+   KATALOG PELATIHAN
+   ========================================= */
+.catalog-page {
+	background-color: #ffffff;
+	padding: 48px 0 64px;
+	color: #1d2939;
+}
+
+.search-row {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 14px;
+}
+
+.search-input-wrap {
+	position: relative;
+	flex: 1;
+}
+
+.search-icon {
+	position: absolute;
+	left: 18px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #9ca3af;
+	pointer-events: none;
+}
+
+.search-input-wrap input[type="search"] {
+	width: 100%;
+	height: 46px;
+	padding: 0 18px 0 44px;
+	border: 1px solid #d1d5db;
+	border-radius: 999px;
+	font-size: 14px;
+	color: #1d2939;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input-wrap input[type="search"]:focus {
+	border-color: #0a3996;
+	box-shadow: 0 0 0 3px rgba(10, 57, 150, 0.1);
+}
+
+.btn-cari {
+	height: 46px;
+	padding: 0 24px;
+	border: none;
+	border-radius: 999px;
+	background-color: #0a3996;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.2s ease;
+}
+
+.btn-cari:hover {
+	background-color: #072c75;
+}
+
+.filter-pills-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 38px;
+}
+
+.filter-pill {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	height: 36px;
+	padding: 0 34px 0 16px;
+	border: 1px solid #d1d5db;
+	border-radius: 999px;
+	background-color: #ffffff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%234B5563' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 13px center;
+	color: #374151;
+	font-size: 13px;
+	cursor: pointer;
+	transition: border-color 0.2s ease;
+}
+
+.filter-pill:hover,
+.filter-pill:focus {
+	border-color: #9ca3af;
+	outline: none;
+}
+
+.catalog-heading {
+	font-size: 24px;
+	font-weight: 700;
+	margin: 0 0 20px;
+	color: #111827;
+}
+
+.pelatihan-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+.pelatihan-card {
+	background: #ffffff;
+	border-radius: 14px;
+	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+	border: 1px solid #f1f5f9;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pelatihan-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+}
+
+.pelatihan-card-link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px;
+	text-decoration: none;
+	color: inherit;
+}
+
+.pelatihan-thumb-box {
+	position: relative;
+	width: 112px;
+	min-width: 112px;
+	height: 82px;
+	border-radius: 10px;
+	overflow: hidden;
+	background: #e5e7eb;
+}
+
+.pelatihan-thumb-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.pelatihan-thumb-placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	color: #6b7280;
+}
+
+.badge-metode {
+	position: absolute;
+	top: 6px;
+	left: 6px;
+	z-index: 2;
+	background-color: #0a3996;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+}
+
+.pelatihan-card-body {
+	min-width: 0;
+	flex: 1;
+}
+
+.pelatihan-card-title {
+	margin: 0 0 6px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #111827;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.pelatihan-card-meta-top {
+	margin: 0 0 4px;
+	font-size: 12px;
+	color: #9ca3af;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.meta-sep {
+	margin: 0 4px;
+}
+
+.pelatihan-card-date {
+	margin: 0;
+	font-size: 12px;
+	color: #6b7280;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.catalog-empty {
+	padding: 28px 20px;
+	text-align: center;
+	background: #f9fafb;
+	border-radius: 12px;
+	color: #4b5563;
+	font-size: 14px;
+}
+
+.catalog-pagination {
+	margin-top: 36px;
+	display: flex;
+	justify-content: center;
+}
+
+.pagination-list {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
+.pagination-item a,
+.pagination-item span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	border: 1px solid #d1d5db;
+	background-color: #ffffff;
+	font-size: 13px;
+	text-decoration: none;
+	color: #374151;
+	transition: all 0.2s ease;
+}
+
+.pagination-item a:hover {
+	border-color: #0a3996;
+	color: #0a3996;
+}
+
+.pagination-item a.prev,
+.pagination-item a.next,
+.pagination-item span.prev,
+.pagination-item span.next {
+	background-color: #0a3996;
+	border-color: #0a3996;
+	color: #ffffff;
+}
+
+.pagination-item .current {
+	background-color: #0a3996;
+	border-color: #0a3996;
+	color: #ffffff;
+	font-weight: 600;
+}
+
+@media (max-width: 960px) {
+	.pelatihan-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.hero-banner {
+		height: auto;
+		min-height: 360px;
+	}
+
+	.pelatihan-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.search-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.btn-cari {
+		width: 100%;
+	}
+	/* =========================================
+   SECTION NON SERTIFIKASI
+   ========================================= */
+.catalog-section-non-sertifikasi {
+	position: relative;
+	overflow: hidden;
+	padding: 64px 0 72px;
+	background: linear-gradient(180deg, #eff5fc 0%, #e7f0fa 100%);
+}
+
+.catalog-section-non-sertifikasi::after {
+	content: "";
+	position: absolute;
+	right: -120px;
+	bottom: -140px;
+	width: 420px;
+	height: 420px;
+	border-radius: 50%;
+	border: 28px solid rgba(255, 255, 255, 0.55);
+	pointer-events: none;
+}
+
+.catalog-section-non-sertifikasi .container {
+	position: relative;
+	z-index: 1;
+}
+}
